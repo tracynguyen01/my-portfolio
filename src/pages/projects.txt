@@ -1,0 +1,23 @@
+export default function Projects() {
+  return (
+    <div className="min-h-screen bg-slate-50 px-6 py-20">
+      <div className="mx-auto max-w-7xl">
+        <h1 className="mb-12 text-center text-5xl font-bold text-sky-700">
+          All Projects
+        </h1>
+
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          
+          {/* Project Card 1 */}
+          <ProjectCard project={...} />
+
+          {/* Project Card 2 */}
+          <ProjectCard project={...} />
+
+          {/* Add more projects */}
+
+        </div>
+      </div>
+    </div>
+  );
+}
