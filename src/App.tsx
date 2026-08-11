@@ -81,7 +81,7 @@ const projects = [
       { value: "3", label: "models" },
       { value: "KNN", label: "best model" },
     ],
-    live: "https://australian-rental-price-prediction-fqoxvtlf33qtrlpxrnx7il.streamlit.app/",
+    live: "https://app.powerbi.com/view?r=eyJrIjoiOGRmZWM1OTUtMmZjOS00YmFhLTkxMTMtNTNmMzRjNTFiZjliIiwidCI6ImYwMjU1MTVhLTNhNGUtNDJhNC1hYmZkLWI2MjliNWI3NmQ4NSJ9",
     code: "https://github.com/tracynguyen01/Australian-rental-price-prediction",
     image: "/AU_rental_price_prediction.png",
   },
