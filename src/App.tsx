@@ -13,7 +13,7 @@ import { Routes, Route, Link } from "react-router-dom";
 const links = {
   github: "https://github.com/tracynguyen01",
   portfolio: "#",
-  linkedin: "https://www.linkedin.com/in/ngoc-bao-tran-nguyen-5742a7255/",
+  linkedin: "https://www.linkedin.com/in/tracynguyen01/",
   resume: "#",
   email: "mailto:baotran021305@gmail.com",
   aiJobDemo:
