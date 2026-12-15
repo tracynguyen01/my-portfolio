@@ -177,13 +177,13 @@ const experiences: Experience[] = [
   {
     role: "Data Analyst Intern",
     company: "NextXR · GoalCert",
-    period: "2026 – Present",
+    period: "10/2026 – Present",
     type: "Internship",
     accent: true,
     points: [
       "Researched digital twin data requirements across Mining, Oil & Gas, and Chemical Processing",
-      "Collected, structured, and validated OEM equipment data using Excel",
-      "Reviewed data quality, ontology mappings, and industrial simulation technologies",
+      "Collected, structured, and validated OEM equipment datasets using Microsoft Excel",
+      "Conducted data quality assessments, ontology mapping, and industrial simulation research",
     ],
   },
   {
