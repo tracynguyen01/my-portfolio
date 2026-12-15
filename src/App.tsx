@@ -164,7 +164,28 @@ const techStack = [
   },
 ];
 
-const experiences = [
+type Experience = {
+  role: string;
+  company: string;
+  period: string;
+  type: string;
+  points: string[];
+  accent?: boolean;
+};
+
+const experiences: Experience[] = [
+  {
+    role: "Data Analyst Intern",
+    company: "NextXR · GoalCert",
+    period: "10/2026 – Present",
+    type: "Internship",
+    accent: true,
+    points: [
+      "Researched digital twin data requirements across Mining, Oil & Gas, and Chemical Processing",
+      "Collected, structured, and validated OEM equipment datasets using Microsoft Excel",
+      "Conducted data quality assessments, ontology mapping, and industrial simulation research",
+    ],
+  },
   {
     role: "Pharmacy Assistant",
     company: "Chemist Warehouse, AU",
@@ -443,23 +464,30 @@ function ProjectCard({
   );
 }
 
+
 function ExperienceCard({
   role,
   company,
   period,
   type,
   points,
+  accent = false,
 }: {
   role: string;
   company: string;
   period: string;
   type: string;
   points: string[];
+  accent?: boolean;
 }) {
   return (
-    <div className="flex h-full flex-col rounded-[1.5rem] border border-slate-200/70 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <div
+      className={`flex h-full flex-col rounded-[1.5rem] border bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${
+        accent ? "border-sky-200" : "border-slate-200/70"
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="min-w-0 truncate text-[1.05rem] font-semibold leading-6 text-slate-900">
+        <h3 className="min-w-0 text-[1.05rem] font-semibold leading-6 text-slate-900">
           {role}
         </h3>
 
@@ -472,16 +500,14 @@ function ExperienceCard({
         {company} · {type}
       </p>
 
-      <div className="mt-5 h-[185px] overflow-hidden">
-        <ul className="space-y-3 text-[0.83rem] leading-7 text-slate-550">
-          {points.map((point, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-              <span className="line-clamp-2">{point}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="mt-4 space-y-2 text-[0.83rem] leading-6 text-slate-550">
+        {points.map((point, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -756,9 +782,17 @@ function HomePage() {
             experience.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {experiences.map((exp) => (
-              <ExperienceCard key={exp.role} {...exp} />
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {experiences.map((experience) => (
+              <ExperienceCard
+                key={experience.role}
+                role={experience.role}
+                company={experience.company}
+                period={experience.period}
+                type={experience.type}
+                points={experience.points}
+                accent={experience.accent}
+              />
             ))}
           </div>
         </section>
