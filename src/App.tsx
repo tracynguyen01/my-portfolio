@@ -1,5 +1,5 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Database,
   Brain,
@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   HeartPulse,
   ChartNoAxesColumn,
+  ChevronDown,
 } from "lucide-react";
 import { Routes, Route, Link } from "react-router-dom";
 
@@ -164,7 +165,111 @@ const techStack = [
   },
 ];
 
-const experiences = [
+type ExperienceHighlight = {
+  value: string;
+  label: string;
+  detail: string;
+};
+
+type ExperienceWorkstream = {
+  title: string;
+  description: string;
+  models?: string[];
+};
+
+type Experience = {
+  role: string;
+  company: string;
+  period: string;
+  type: string;
+  points: string[];
+  featured?: boolean;
+  project?: string;
+  summary?: string;
+  highlights?: ExperienceHighlight[];
+  workstreams?: ExperienceWorkstream[];
+  skills?: string[];
+};
+
+const experiences: Experience[] = [
+  {
+    role: "Data Analyst Intern",
+    company: "NextXR",
+    project: "GoalCert",
+    period: "2026 – Present",
+    type: "Internship",
+    featured: true,
+    summary:
+      "Contributing to industrial digital twin and data intelligence initiatives for the GoalCert platform, with a focus on industrial data research, equipment data structuring, data quality assessment, ontology mapping, and simulation technology research across Mining, Oil & Gas, and Chemical Processing.",
+    highlights: [
+      {
+        value: "3",
+        label: "Industrial Domains",
+        detail: "Mining, Oil & Gas, and Chemical Processing",
+      },
+      {
+        value: "6",
+        label: "OEM Equipment Models",
+        detail: "Representative industrial equipment research",
+      },
+      {
+        value: "3",
+        label: "Core Workstreams",
+        detail: "Data Requirements, Ontology Mapping, and Simulation Research",
+      },
+    ],
+    workstreams: [
+      {
+        title: "Industrial Digital Twin Data Requirements",
+        description:
+          "Researched industrial workflows, equipment classifications, operational data requirements, sensor signals, and technical data sources to support digital twin development.",
+      },
+      {
+        title: "OEM Equipment Data Research & Ontology Mapping",
+        description:
+          "Collected and structured technical specifications for representative OEM equipment models. Reviewed source reliability, measurement units, data completeness, semantic consistency, and equipment class–signal relationships.",
+        models: [
+          "KSB — MegaCPK",
+          "Atlas Copco — ZR250VSD-FF",
+          "Alfa Laval — Compabloc",
+          "GEA — Decanter Centrifuge",
+          "Sulzer — AHLSTAR",
+        ],
+      },
+      {
+        title: "Industrial Modelling & Simulation Research",
+        description:
+          "Investigated modelling approaches, simulation methodologies, and engineering software tools across industrial processing workflows to support digital twin and immersive VR applications.",
+      },
+    ],
+    skills: [
+      "Microsoft Excel",
+      "Data Research",
+      "Data Collection",
+      "Data Structuring",
+      "Data Validation",
+      "Data Quality Assessment",
+      "Data Requirements Analysis",
+      "Ontology Mapping",
+      "Semantic Data Modelling",
+      "Data Taxonomy",
+      "Source Traceability",
+      "Technical Documentation",
+      "Digital Twin Research",
+      "Industrial Data Intelligence",
+      "Simulation Research",
+    ],
+    points: [
+      "Researched and documented industrial digital twin data requirements across three industrial domains: Mining, Oil & Gas, and Chemical Processing.",
+      "Identified and structured industrial equipment classes, operational parameters, sensor signals, physical quantities, measurement units, and relevant data sources.",
+      "Collected, structured, and validated available OEM technical specifications for six representative industrial machines.",
+      "Reviewed industrial equipment taxonomies, semantic definitions, and class–signal mappings against existing platform ontology and data vocabulary.",
+      "Identified missing data attributes, semantic inconsistencies, data availability gaps, and source accessibility limitations.",
+      "Developed structured Excel-based datasets, technical data requirements workbooks, and source-traceability documentation.",
+      "Researched and compared industrial modelling approaches, simulation methods, and engineering software engines to support digital twin and VR use-case development.",
+      "Produced technical research documentation, workflow diagrams, and presentations to communicate findings and support internal project development.",
+    ],
+  },
   {
     role: "Pharmacy Assistant",
     company: "Chemist Warehouse, AU",
@@ -440,6 +545,179 @@ function ProjectCard({
         )}
       </div>
     </div>
+  );
+}
+
+function FeaturedExperienceCard({
+  experience,
+}: {
+  experience: Experience;
+}) {
+  const [showContributions, setShowContributions] = useState(false);
+  const contributionsId = useId();
+  const {
+    role,
+    company,
+    project,
+    period,
+    type,
+    summary,
+    highlights = [],
+    workstreams = [],
+    skills = [],
+    points,
+  } = experience;
+  const equipmentModels = workstreams.flatMap(
+    (workstream) => workstream.models ?? [],
+  );
+
+  return (
+    <article className="rounded-[1.5rem] border border-slate-200/70 bg-white p-5 shadow-sm transition hover:shadow-lg sm:p-6 md:p-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="text-xl font-semibold leading-tight text-slate-900">
+            {role}
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-slate-500">
+            <span className="font-medium text-slate-700">{company}</span>
+            {project ? (
+              <>
+                <span> · </span>
+                <span className="font-medium text-sky-600">{project}</span>
+              </>
+            ) : null}
+            <span> · {type}</span>
+          </p>
+        </div>
+
+        <span className="shrink-0 text-sm text-slate-400 sm:pt-1">{period}</span>
+      </div>
+
+      {summary ? (
+        <p className="mt-5 max-w-4xl text-[0.95rem] leading-7 text-slate-600">
+          {summary}
+        </p>
+      ) : null}
+
+      {highlights.length > 0 ? (
+        <div className="mt-6">
+          <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sky-700">
+            Highlights
+          </h4>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {highlights.map((highlight) => (
+              <div
+                key={highlight.label}
+                className="min-w-0 rounded-2xl border border-sky-100 bg-sky-50 px-4 py-4"
+              >
+                <p className="text-xl font-semibold leading-none text-sky-700">
+                  {highlight.value}
+                </p>
+                <p className="mt-2 text-sm font-semibold leading-5 text-slate-900">
+                  {highlight.label}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">
+                  {highlight.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {workstreams.length > 0 ? (
+        <div className="mt-6">
+          <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sky-700">
+            Workstreams
+          </h4>
+          <div className="mt-3 grid grid-cols-1 items-stretch gap-3 lg:grid-cols-3">
+            {workstreams.map((workstream) => (
+              <div
+                key={workstream.title}
+                className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4"
+              >
+                <h5 className="text-sm font-semibold leading-6 text-slate-900">
+                  {workstream.title}
+                </h5>
+                <p className="mt-2 text-[0.82rem] leading-6 text-slate-600">
+                  {workstream.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          {equipmentModels.length > 0 ? (
+            <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Representative OEM models
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {equipmentModels.map((model) => (
+                  <li
+                    key={model}
+                    className="flex items-center gap-2 text-[0.8rem] leading-5 text-slate-600"
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                    <span className="whitespace-nowrap">{model}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {skills.length > 0 ? (
+        <div className="mt-6">
+          <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sky-700">
+            Skills
+          </h4>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {points.length > 0 ? (
+        <div className="mt-6">
+          <button
+            type="button"
+            aria-expanded={showContributions}
+            aria-controls={contributionsId}
+            onClick={() => setShowContributions((open) => !open)}
+            className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-sm transition hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          >
+            Key contributions
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${
+                showContributions ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {showContributions ? (
+            <ul
+              id={contributionsId}
+              className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600"
+            >
+              {points.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+    </article>
   );
 }
 
@@ -756,10 +1034,30 @@ function HomePage() {
             experience.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {experiences.map((exp) => (
-              <ExperienceCard key={exp.role} {...exp} />
-            ))}
+          <div className="mt-10 space-y-5">
+            {experiences
+              .filter((experience) => experience.featured)
+              .map((experience) => (
+                <FeaturedExperienceCard
+                  key={experience.role}
+                  experience={experience}
+                />
+              ))}
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {experiences
+                .filter((experience) => !experience.featured)
+                .map((experience) => (
+                  <ExperienceCard
+                    key={experience.role}
+                    role={experience.role}
+                    company={experience.company}
+                    period={experience.period}
+                    type={experience.type}
+                    points={experience.points}
+                  />
+                ))}
+            </div>
           </div>
         </section>
 
