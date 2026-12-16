@@ -176,7 +176,7 @@ type Experience = {
 const experiences: Experience[] = [
   {
     role: "Data Analyst Intern",
-    company: "NextXR · GoalCert",
+    company: "Next XR Group (formerly VR AR Solutions Australia), AU",
     period: "10/2026 – Present",
     type: "Internship",
     accent: true,
