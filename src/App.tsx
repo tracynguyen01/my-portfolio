@@ -178,7 +178,7 @@ const experiences: Experience[] = [
     role: "Data Analyst Intern",
     company: "Next XR Group (formerly VR AR Solutions Australia), AU",
     period: "10/2026 – Present",
-    type: "Internship",
+    type: "Part-time",
     accent: true,
     points: [
       "Researched digital twin data requirements across Mining, Oil & Gas, and Chemical Processing",
