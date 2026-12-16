@@ -906,6 +906,9 @@ function HomePage() {
                     <p className="mt-1 text-sm text-slate-500">
                       Sydney, Australia
                     </p>
+                    <p className="mt-1 text-sm text-slate-500">
+                      GPA: 6.69/7, WAM: 86.17
+                    </p>
                   </div>
 
                   <div className="relative">
